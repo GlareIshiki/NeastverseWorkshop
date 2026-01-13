@@ -1,0 +1,21 @@
+# WIP folders
+**/exports/wip/
+**/wip/
+
+# Heavy files (default ignore)
+*.psd
+*.aep
+*.blend
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.mkv
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Allow final exports (commitable)
+!**/exports/final/
+!**/exports/final/**
