@@ -1,0 +1,75 @@
+<Window x:Class="NeastCatalogEditor.Views.Dialogs.NewSpellDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="新規スペル作成"
+        Width="440" Height="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="新しいスペルを作成" FontSize="14" FontWeight="SemiBold"
+                   Margin="0,0,0,16" />
+
+        <!-- Fields -->
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="スペルID（必須）" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <ui:TextBox x:Name="SpellIdBox" PlaceholderText="例: flame_strike" Margin="0,0,0,12" />
+
+            <TextBlock Text="スペル名" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <ui:TextBox x:Name="SpellNameBox" PlaceholderText="例: フレイムストライク" Margin="0,0,0,12" />
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="MP消費" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ui:TextBox x:Name="MpCostBox" Text="10" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Tier" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ui:TextBox x:Name="TierBox" Text="1" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="ターゲット" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <ComboBox x:Name="TargetCombo" SelectedIndex="0" Margin="0,0,0,12">
+                <ComboBoxItem Content="SingleEnemy" />
+                <ComboBoxItem Content="AllEnemies" />
+                <ComboBoxItem Content="Self" />
+                <ComboBoxItem Content="SingleAlly" />
+                <ComboBoxItem Content="AllAllies" />
+            </ComboBox>
+
+            <TextBlock Text="保存先ファイル" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <ComboBox x:Name="FileCombo" IsEditable="True" Margin="0,0,0,4" />
+            <TextBlock Text="新しいファイル名を入力、または既存ファイルを選択" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <ui:Button Content="キャンセル" Click="OnCancel" Margin="0,0,8,0" />
+            <ui:Button Content="作成" Appearance="Primary" Click="OnCreate" />
+        </StackPanel>
+    </Grid>
+</Window>

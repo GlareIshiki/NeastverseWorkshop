@@ -1,0 +1,52 @@
+<Window x:Class="NeastCatalogEditor.Views.Dialogs.NewItemDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="新規作成"
+        Width="420" Height="260"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="新しいアイテムの作成" FontSize="16" FontWeight="SemiBold" />
+            <Border Height="2" Background="{DynamicResource NeastHeaderLine}"
+                    Margin="0,8,0,0" HorizontalAlignment="Left" Width="120"/>
+        </StackPanel>
+
+        <!-- Category display -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+            <TextBlock Text="カテゴリ" FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Margin="0,0,0,4" />
+            <TextBlock x:Name="CategoryText" FontSize="13" FontWeight="SemiBold" />
+        </StackPanel>
+
+        <!-- ID input -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,8">
+            <TextBlock Text="ID *" FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Margin="0,0,0,4" />
+            <ui:TextBox x:Name="IdTextBox" PlaceholderText="例: new_item_001" />
+            <TextBlock x:Name="ErrorText" FontSize="11" Foreground="Red"
+                       Margin="0,4,0,0" Visibility="Collapsed" />
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <ui:Button Content="キャンセル" Click="OnCancelClick" Margin="0,0,6,0" />
+            <ui:Button Content="作成" Appearance="Primary" Click="OnCreateClick" />
+        </StackPanel>
+    </Grid>
+</Window>

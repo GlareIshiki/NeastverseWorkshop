@@ -1,0 +1,112 @@
+<Page x:Class="NeastCatalogEditor.Views.Pages.CatalogEditorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="編集"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Page.InputBindings>
+        <KeyBinding Key="Z" Modifiers="Ctrl" Command="{Binding UndoCommand}" />
+        <KeyBinding Key="Y" Modifiers="Ctrl" Command="{Binding RedoCommand}" />
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveCommand}" />
+    </Page.InputBindings>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header + Back button -->
+        <Grid Grid.Row="0" Margin="0,0,0,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ui:Button Grid.Column="0"
+                       Icon="{ui:SymbolIcon ArrowLeft24}"
+                       Click="OnBackClick"
+                       ToolTip="一覧に戻る"
+                       Margin="0,0,12,0" />
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="EditorTitle" FontSize="18" FontWeight="SemiBold"
+                           FontFamily="{DynamicResource NeastThemeFont}" />
+                <TextBlock x:Name="EditorSubtitle" FontSize="12"
+                           FontFamily="{DynamicResource NeastThemeFont}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <ui:Button Content="Undo"
+                           Icon="{ui:SymbolIcon ArrowUndo24}"
+                           Click="OnUndoClick"
+                           ToolTip="Ctrl+Z"
+                           Margin="0,0,4,0" />
+                <ui:Button Content="Redo"
+                           Icon="{ui:SymbolIcon ArrowRedo24}"
+                           Click="OnRedoClick"
+                           ToolTip="Ctrl+Y"
+                           Margin="0,0,8,0" />
+                <ui:Button Content="元に戻す"
+                           Icon="{ui:SymbolIcon ArrowUndo24}"
+                           Click="OnRevertClick"
+                           Margin="0,0,8,0" />
+                <ui:Button x:Name="SaveButton"
+                           Content="保存"
+                           Icon="{ui:SymbolIcon Save24}"
+                           Appearance="Primary"
+                           Click="OnSaveClick" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Accent header line -->
+        <Border Grid.Row="0" Height="2" Background="{DynamicResource NeastHeaderLine}"
+                Margin="0,0,0,0" HorizontalAlignment="Left" Width="160"
+                VerticalAlignment="Bottom"/>
+
+        <!-- Change indicator -->
+        <Border Grid.Row="1" x:Name="ChangeIndicator"
+                Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                BorderBrush="{DynamicResource NeastWarning}"
+                BorderThickness="3,0,0,0"
+                CornerRadius="0,2,2,0" Padding="8,4" Margin="0,6,0,0"
+                Visibility="Collapsed">
+            <TextBlock Text="未保存の変更があります" FontSize="13" />
+        </Border>
+
+        <!-- Validation errors -->
+        <Border Grid.Row="2" x:Name="ValidationPanel"
+                Background="{DynamicResource NeastValidationBg}"
+                BorderBrush="{DynamicResource NeastError}"
+                BorderThickness="3,0,0,0"
+                CornerRadius="0,2,2,0" Padding="8,4" Margin="0,6,0,0"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="ValidationHeader" FontSize="13" FontWeight="SemiBold"
+                           Foreground="{DynamicResource NeastError}" Margin="0,0,0,4" />
+                <StackPanel x:Name="ValidationList" />
+            </StackPanel>
+        </Border>
+
+        <!-- Form Area (ScrollViewer) -->
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+            <StackPanel x:Name="FormPanel" Margin="0,0,16,0" MaxWidth="700">
+                <!-- Controls will be dynamically generated here -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="4" Margin="0,6,0,0" Padding="0,4,0,0"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource NeastSectionDivider}">
+            <TextBlock x:Name="StatusText" FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Border>
+    </Grid>
+</Page>

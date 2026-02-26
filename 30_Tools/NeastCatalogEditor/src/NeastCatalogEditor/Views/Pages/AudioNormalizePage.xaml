@@ -1,0 +1,209 @@
+<Page x:Class="NeastCatalogEditor.Views.Pages.AudioNormalizePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="音声正規化"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="音声正規化 (LUFS)" Style="{DynamicResource NeastPageTitleStyle}" />
+            <Border Height="2" Background="{DynamicResource NeastHeaderLine}"
+                    Margin="0,6,0,0" HorizontalAlignment="Left" Width="200"/>
+        </StackPanel>
+
+        <!-- Parameters -->
+        <Border Grid.Row="1" Style="{DynamicResource NeastPanelStyle}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{DynamicResource NeastPanelHeaderStyle}">
+                    <TextBlock Text="パラメータ" FontSize="13" FontWeight="SemiBold" />
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="12,8,12,12">
+                    <!-- Input Directory -->
+                    <TextBlock Text="入力フォルダ" FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox Text="{Binding InputDir, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="音声ファイルのフォルダパス" />
+                        <ui:Button Grid.Column="1" Content="参照"
+                                   Click="OnBrowseClick" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <!-- LUFS Settings -->
+                    <TextBlock Text="ラウドネス目標値 (LUFS)" FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="BGM" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding BgmLufs, Mode=TwoWay}"
+                                          Minimum="-70" Maximum="0" SmallChange="0.5"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                            <TextBlock Text="SE" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding SeLufs, Mode=TwoWay}"
+                                          Minimum="-70" Maximum="0" SmallChange="0.5"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="その他" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding DefaultLufs, Mode=TwoWay}"
+                                          Minimum="-70" Maximum="0" SmallChange="0.5"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Advanced Settings -->
+                    <TextBlock Text="詳細設定" FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="True Peak (dBFS)" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding TruePeak, Mode=TwoWay}"
+                                          Minimum="-10" Maximum="0" SmallChange="0.5"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                            <TextBlock Text="Loudness Range" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding LoudnessRange, Mode=TwoWay}"
+                                          Minimum="1" Maximum="40" SmallChange="1"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="並列数" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:NumberBox Value="{Binding Workers, Mode=TwoWay}"
+                                          Minimum="1" Maximum="16" SmallChange="1"
+                                          SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Output Settings -->
+                    <TextBlock Text="出力設定" FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Margin="0,0,0,4" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="出力形式" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ComboBox ItemsSource="{Binding OutputExtOptions}"
+                                      SelectedItem="{Binding OutputExt, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="サフィックス" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <ui:TextBox Text="{Binding OutputSuffix, UpdateSourceTrigger=PropertyChanged}"
+                                        PlaceholderText="_norm" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Log Output -->
+        <Border Grid.Row="2" Style="{DynamicResource NeastPanelStyle}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{DynamicResource NeastPanelHeaderStyle}">
+                    <TextBlock Text="ログ" FontSize="13" FontWeight="SemiBold" />
+                </Border>
+
+                <ScrollViewer Grid.Row="1" x:Name="LogScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              Margin="8" MinHeight="120">
+                    <TextBlock x:Name="LogTextBlock"
+                               Text="{Binding OutputLog}"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Action Buttons + Status -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ui:Button Grid.Column="0" x:Name="RunButton" Content="実行"
+                       Icon="{ui:SymbolIcon Play24}"
+                       Appearance="Primary"
+                       Click="OnRunClick"
+                       Margin="0,0,8,0" />
+
+            <ui:Button Grid.Column="1" x:Name="CancelButton" Content="停止"
+                       Icon="{ui:SymbolIcon Stop24}"
+                       Appearance="Danger"
+                       Click="OnCancelClick"
+                       IsEnabled="False"
+                       Margin="0,0,8,0" />
+
+            <ui:Button Grid.Column="2" Content="リセット"
+                       Icon="{ui:SymbolIcon ArrowReset24}"
+                       Click="OnResetClick" />
+
+            <TextBlock Grid.Column="3" x:Name="StatusText"
+                       Text="{Binding StatusMessage}"
+                       FontSize="13" VerticalAlignment="Center"
+                       Margin="16,0,0,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Grid>
+    </Grid>
+</Page>

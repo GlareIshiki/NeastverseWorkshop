@@ -1,0 +1,63 @@
+<Page x:Class="NeastCatalogEditor.Views.Pages.SaeEditorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:NeastCatalogEditor.Views.Controls"
+      Title="SAエディタ"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource NeastGridHeaderBg}"
+                BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource NeastBorderAccent}"
+                Padding="10,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ui:Button Grid.Column="0"
+                           Icon="{ui:SymbolIcon ArrowLeft24}"
+                           Click="OnBackClick"
+                           ToolTip="戻る" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
+                    <TextBlock x:Name="CharacterIdText"
+                               FontSize="14" FontWeight="Bold"
+                               FontFamily="{DynamicResource NeastThemeFont}"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <TextBlock Text=" — SAエディタ"
+                               FontSize="12"
+                               FontFamily="{DynamicResource NeastThemeFont}"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Margin="4,2,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tab Control -->
+        <TabControl Grid.Row="1" x:Name="EditorTabs"
+                    Background="Transparent"
+                    Margin="0">
+            <TabItem Header="スプライトDB" Style="{DynamicResource NeastTabItemStyle}">
+                <controls:SpriteDbTab x:Name="SpriteTab" />
+            </TabItem>
+            <TabItem Header="アニメーションDB" Style="{DynamicResource NeastTabItemStyle}">
+                <controls:AnimationDbTab x:Name="AnimationTab" />
+            </TabItem>
+            <TabItem Header="サウンドDB" Style="{DynamicResource NeastTabItemStyle}">
+                <controls:SoundDbTab x:Name="SoundTab" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

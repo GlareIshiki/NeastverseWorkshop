@@ -1,0 +1,94 @@
+<Page x:Class="NeastCatalogEditor.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="設定"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="設定" Style="{DynamicResource NeastPageTitleStyle}" />
+            <Border Height="2" Background="{DynamicResource NeastHeaderLine}"
+                    Margin="0,6,0,0" HorizontalAlignment="Left" Width="160"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" MaxWidth="600" HorizontalAlignment="Left">
+            <!-- Catalog Path -->
+            <Border Style="{DynamicResource NeastPanelStyle}" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Style="{DynamicResource NeastPanelHeaderStyle}">
+                        <TextBlock Text="プロジェクトパス" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource NeastThemeFont}" />
+                    </Border>
+                    <StackPanel Grid.Row="1" Margin="12,8,12,12">
+                        <TextBlock Text="Neastverseプロジェクトのルートフォルダ" FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Margin="0,2,0,6" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ui:TextBox x:Name="PathTextBox"
+                                        Text="{Binding CatalogBasePath, UpdateSourceTrigger=PropertyChanged}"
+                                        PlaceholderText="K:\Work\UnityProject\NeastverseProject\Neastverse" />
+
+                            <ui:Button Grid.Column="1" Content="参照"
+                                       Click="OnBrowseClick"
+                                       Margin="8,0,0,0" />
+
+                            <ui:Button Grid.Column="2" Content="自動検出"
+                                       Click="OnAutoDetectClick"
+                                       Margin="8,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Theme Selection -->
+            <Border Style="{DynamicResource NeastPanelStyle}" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Style="{DynamicResource NeastPanelHeaderStyle}">
+                        <TextBlock Text="テーマ" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource NeastThemeFont}" />
+                    </Border>
+                    <StackPanel Grid.Row="1" Margin="12,8,12,12">
+                        <TextBlock Text="エディタのカラーテーマを選択" FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Margin="0,2,0,6" />
+
+                        <ComboBox x:Name="ThemeComboBox"
+                                  MinWidth="250"
+                                  SelectionChanged="OnThemeSelectionChanged" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Save Button -->
+            <ui:Button Content="設定を保存"
+                       Icon="{ui:SymbolIcon Save24}"
+                       Appearance="Primary"
+                       Click="OnSaveClick"
+                       HorizontalAlignment="Right" />
+
+            <!-- Status -->
+            <TextBlock x:Name="StatusText" FontSize="13" Margin="0,6,0,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+    </Grid>
+</Page>
